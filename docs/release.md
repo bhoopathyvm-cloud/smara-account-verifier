@@ -30,10 +30,10 @@ introduces the tool.
 
 ## What could not be tested before the first real run
 
-The workflow file is checked with `actionlint`, and the build and smoke test
-were run by hand on macOS arm64. Only the first run on GitHub shows: the
-hosted runners for the other four targets, packaging on Windows, the
-artifact hand-over, and `gh release create`. If that run fails, fix it in a
+The workflow file is checked with `actionlint`; the checks and all five
+builds with their smoke tests passed on the first pull request. Only the
+first merge to `main` exercises the artifact hand-over, `SHA256SUMS` and
+`gh release create`. If that run fails, fix it in a
 pull request; nothing is published until the release job succeeds.
 
 ## Roll back or withdraw a release

@@ -29,9 +29,9 @@ from it, with exit codes 0 (passed), 1 (failed) and 2 (unreadable).
 
 ## Not done yet
 
-- The first CI run on GitHub's runners (Windows, Linux arm64, macOS Intel,
-  and the release job) has not happened; it runs on the first pull request
-  and the first merge. See docs/release.md, "What could not be tested".
+- The release job has not run yet: it runs on the first merge to `main`.
+  Format, analyze, test and all five builds with their smoke tests passed on
+  GitHub's runners on the first pull request (2026-12-03).
 - Release v0.1.0: published automatically when the first pull request is
   merged.
 - The app's "Export for independent check" button is implemented in the app

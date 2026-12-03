@@ -26,7 +26,7 @@
 - [x] 5.1 CI: secrets scan, format, analyze, test, build for five targets, smoke test each binary
 - [x] 5.2 Release job: on `main`, version from `pubspec.yaml`, release only for a new tag, `SHA256SUMS`, generated notes
 - [x] 5.3 Every package and action reviewed (docs/dependencies.md); actions pinned to SHAs
-- [ ] 5.4 First real CI run on GitHub green for all five targets (runs on this pull request)
+- [x] 5.4 First real CI run on GitHub green for all five targets (pull request #1, 2026-12-03)
 - [ ] 5.5 Release v0.1.0 published by the merge, and its checksums checked against a download
 - [ ] 5.6 Branch protection on `main` set by the owner (docs/release.md)
 

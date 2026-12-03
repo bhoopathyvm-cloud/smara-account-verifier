@@ -1,0 +1,36 @@
+#!/bin/sh
+# Pre-commit gate (AGENTS.md, "Before every commit"). Enable once per clone:
+#   git config core.hooksPath tool/git-hooks
+# Never bypass it with --no-verify.
+#
+# 1. Scans the staged changes for secrets and private material
+#    (tool/check_secrets.sh); this repository is public.
+# 2. Formats the staged Dart files and re-stages them.
+# 3. Checks that the whole tree is formatted and analysis is clean, like CI.
+
+set -e
+
+tool/check_secrets.sh --staged
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR -- '*.dart')
+for file in $staged; do
+  [ -f "$file" ] || continue
+  if ! git diff --quiet -- "$file"; then
+    if ! dart format --output=none --set-exit-if-changed "$file" >/dev/null; then
+      echo "pre-commit: $file is not formatted and has unstaged changes." >&2
+      echo "Run 'dart format $file', stage it, and commit again." >&2
+      exit 1
+    fi
+    continue
+  fi
+  dart format "$file" >/dev/null
+  git add -- "$file"
+done
+
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX GIT_OBJECT_DIRECTORY \
+  GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_COMMON_DIR
+
+echo "pre-commit: dart format --set-exit-if-changed ."
+dart format --output=none --set-exit-if-changed .
+echo "pre-commit: dart analyze --fatal-infos"
+dart analyze --fatal-infos

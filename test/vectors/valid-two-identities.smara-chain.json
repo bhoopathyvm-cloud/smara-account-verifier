@@ -1,0 +1,145 @@
+{
+  "format": "smara-ledger-chain",
+  "formatVersion": 1,
+  "exportedAt": "2026-02-01T12:00:00.000Z",
+  "hashAlgorithm": "SHA-256",
+  "signatureAlgorithm": "Ed25519",
+  "partialCopy": false,
+  "identities": [
+    {
+      "identityId": "identity-a-golden",
+      "publicKey": "ebVWLo/mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ=",
+      "continuesIdentityId": null,
+      "supersedesIdentityId": null
+    },
+    {
+      "identityId": "identity-b-golden",
+      "publicKey": "J07WsmgF0v6NBgUp7povKHY7aXbZxf0d7jj/NrO3aTk=",
+      "continuesIdentityId": "identity-a-golden",
+      "supersedesIdentityId": null
+    }
+  ],
+  "accounts": [
+    {
+      "id": "account-bank-golden",
+      "name": "Bank account",
+      "type": "asset",
+      "currency": "CHF"
+    },
+    {
+      "id": "account-groceries-golden",
+      "name": "Groceries",
+      "type": "expense",
+      "currency": null
+    },
+    {
+      "id": "account-salary-golden",
+      "name": "Salary",
+      "type": "income",
+      "currency": null
+    }
+  ],
+  "entries": [
+    {
+      "id": "entry-1",
+      "signedByIdentityId": "identity-a-golden",
+      "deviceChainSequence": 0,
+      "transactionDate": "2026-01-05",
+      "recordedAt": "2026-01-05T09:30:00.000Z",
+      "description": "Salary January",
+      "reversesEntryId": null,
+      "migratedFromEntryId": null,
+      "postings": [
+        {
+          "lineNumber": 1,
+          "accountId": "account-bank-golden",
+          "amountMinor": 500000
+        },
+        {
+          "lineNumber": 2,
+          "accountId": "account-salary-golden",
+          "amountMinor": -500000
+        }
+      ],
+      "previousEntryHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "entryHash": "53b2cae939ef6c6c2f725da62a01c7e3efc3a5d30b6d9f40b3ddc0c54f98e8db",
+      "signature": "0d2tTT7HdAUBC+SnVMLdKsZAI9tc4cb2eMShMkEKWZMMFddN2ti091MDwNae9UxXcXGx14hlphqgyMsKS/EqCA=="
+    },
+    {
+      "id": "entry-2",
+      "signedByIdentityId": "identity-a-golden",
+      "deviceChainSequence": 1,
+      "transactionDate": "2026-01-08",
+      "recordedAt": "2026-01-10T09:30:00.000Z",
+      "description": "Groceries",
+      "reversesEntryId": null,
+      "migratedFromEntryId": null,
+      "postings": [
+        {
+          "lineNumber": 1,
+          "accountId": "account-bank-golden",
+          "amountMinor": -8450
+        },
+        {
+          "lineNumber": 2,
+          "accountId": "account-groceries-golden",
+          "amountMinor": 8450
+        }
+      ],
+      "previousEntryHash": "53b2cae939ef6c6c2f725da62a01c7e3efc3a5d30b6d9f40b3ddc0c54f98e8db",
+      "entryHash": "97865bab010da97646c4538fedb2d4ae343471c5f17d4968570cda7d8dc653a2",
+      "signature": "MJHbfCfceQ8BTPRsXWuXfIgTA3VtsMIuQt5MdKOT3kYGX18nm1H5Eu68qqGf5FG7kJz/cW+OHx/tvzfUw9WkAg=="
+    },
+    {
+      "id": "entry-3",
+      "signedByIdentityId": "identity-b-golden",
+      "deviceChainSequence": 2,
+      "transactionDate": "2026-01-21",
+      "recordedAt": "2026-01-15T09:30:00.000Z",
+      "description": "Rent share",
+      "reversesEntryId": null,
+      "migratedFromEntryId": null,
+      "postings": [
+        {
+          "lineNumber": 1,
+          "accountId": "account-bank-golden",
+          "amountMinor": -120000
+        },
+        {
+          "lineNumber": 2,
+          "accountId": "account-groceries-golden",
+          "amountMinor": 120000
+        }
+      ],
+      "previousEntryHash": "97865bab010da97646c4538fedb2d4ae343471c5f17d4968570cda7d8dc653a2",
+      "entryHash": "d5db7c9aeab6b491ff1df57bb8b3bb5fbbbc933c46e091e34ea7d6533b6ddbd9",
+      "signature": "IWwXlmbnn7V4XjJOVeIMYwgvxGYBfMq23wCTYK+N75d5zc4i1IE22eh2eWZhmaxfANmN0au070H1tmNJ5uubBQ=="
+    },
+    {
+      "id": "entry-4",
+      "signedByIdentityId": "identity-b-golden",
+      "deviceChainSequence": 3,
+      "transactionDate": "2026-01-25",
+      "recordedAt": "2026-01-20T09:30:00.000Z",
+      "description": "Groceries",
+      "reversesEntryId": null,
+      "migratedFromEntryId": null,
+      "postings": [
+        {
+          "lineNumber": 1,
+          "accountId": "account-bank-golden",
+          "amountMinor": -6230
+        },
+        {
+          "lineNumber": 2,
+          "accountId": "account-groceries-golden",
+          "amountMinor": 6230
+        }
+      ],
+      "previousEntryHash": "d5db7c9aeab6b491ff1df57bb8b3bb5fbbbc933c46e091e34ea7d6533b6ddbd9",
+      "entryHash": "b6db022a8189d6c6869dbc69579af4d4b23fe940b3f4b164ae095d16c271b956",
+      "signature": "JzicXr5QWdEEtKr0Vlhfhp2mIAPkB9zw6LJIxVmbetXrfCYsJoh8Su/2Vcb7w7Kj2f+cQcqw3mKltFkh65lQCA=="
+    }
+  ],
+  "conflictLinks": []
+}

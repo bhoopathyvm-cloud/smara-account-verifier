@@ -1,0 +1,25 @@
+name: smara_account_verifier
+description: >-
+  Checks, offline, that books exported from the Smara Account app were not
+  changed after the fact: recomputes each entry's SHA-256 hash, checks the
+  hash chain and every Ed25519 signature, and checks the accountant export's
+  signed list of bill fingerprints.
+version: 0.1.0
+repository: https://github.com/bhoopathyvm-cloud/smara-account-verifier
+issue_tracker: https://github.com/bhoopathyvm-cloud/smara-account-verifier/issues
+
+environment:
+  sdk: ^3.6.0
+
+# Every package here is reviewed in docs/dependencies.md. Do not add one
+# without a review there (AGENTS.md, "Dependencies").
+dependencies:
+  crypto: ^3.0.6
+  cryptography: ^2.9.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0
+
+executables:
+  smara-verify: smara_verify

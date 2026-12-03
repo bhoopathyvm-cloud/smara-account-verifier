@@ -38,7 +38,8 @@ for f in $files; do
   printf '%s\n' "$allow" | grep -qxF "$f" && continue
   [ -f "$f" ] || continue
   # Binary files (the ZIP vectors) are checked as text too; matches are rare.
-  hits=$(LC_ALL=C grep -nE \
+  # The public security contact (SECURITY.md) is the one allowed address.
+  hits=$(LC_ALL=C sed 's/security@smaraaccount\.com//g' "$f" 2>/dev/null | LC_ALL=C grep -nE \
     -e '-----BEGIN [A-Z ]*PRIVATE KEY-----' \
     -e '(ghp|gho|ghs|ghu|github_pat)_[A-Za-z0-9_]{20,}' \
     -e 'AKIA[0-9A-Z]{16}' \
@@ -46,7 +47,7 @@ for f in $files; do
     -e 'sk-[A-Za-z0-9]{32,}' \
     -e '/(Users|home)/[A-Za-z0-9._-]+/' \
     -e '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' \
-    "$f" 2>/dev/null | LC_ALL=C grep -vE 'users\.noreply\.github\.com|noreply@anthropic\.com' || true)
+    2>/dev/null | LC_ALL=C grep -vE 'users\.noreply\.github\.com|noreply@anthropic\.com' || true)
   if [ -n "$hits" ]; then
     echo "check_secrets: $f:" >&2
     printf '%s\n' "$hits" | cut -c1-160 | sed 's/^/    /' >&2

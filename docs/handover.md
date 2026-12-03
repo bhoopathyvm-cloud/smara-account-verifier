@@ -40,7 +40,6 @@ from it, with exit codes 0 (passed), 1 (failed) and 2 (unreadable).
 - README translations (German, French, Italian, Spanish).
 - A clean-machine walk-through of the README by someone who did not write it.
 - Code signing and notarisation (ADR 0008).
-- The security contact in SECURITY.md.
 
 ## Build, test, release
 
@@ -60,7 +59,6 @@ Release: bump `version:` in `pubspec.yaml` and `lib/src/version.dart`, add a
 ## Open decisions (owner)
 
 - Which app plans offer the export (default: all).
-- Security contact address.
 - Code signing accounts (Apple Developer ID, Windows Authenticode).
 - Whether the app shows the signing key fingerprint, so owners can give it to
   their accountant for the "who signed" check.

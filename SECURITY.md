@@ -6,15 +6,14 @@ Please do not open a public issue for a security problem (for example, a
 tampered export the tool wrongly reports as passed, or a file that makes
 the tool misbehave).
 
-Report it privately through GitHub: on this repository, open **Security**,
-then **Report a vulnerability** (private vulnerability reporting).
+Report it privately by email to **security@smaraaccount.com**.
 
-Contact: `[OPEN: security contact address, to be set by the owner]`
 
 Please include the tool version (`smara-verify --version`), your system, and,
 if you can, a file that shows the problem (with made-up data).
 
-We aim to acknowledge a report within 5 working days.
+We aim to acknowledge a report within a few working days. This is a small
+project; we do not offer a bug bounty.
 
 ## Scope
 

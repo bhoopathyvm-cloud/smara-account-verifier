@@ -1,0 +1,93 @@
+{
+  "valid": {
+    "passed": true,
+    "firstBreakEntryId": null,
+    "firstBreakReason": null,
+    "entries": {
+      "entry-1": "verified",
+      "entry-2": "verified",
+      "entry-3": "verified",
+      "entry-4": "verified"
+    }
+  },
+  "changed-entry": {
+    "passed": false,
+    "firstBreakEntryId": "entry-2",
+    "firstBreakReason": "hashMismatch",
+    "entries": {
+      "entry-1": "verified",
+      "entry-2": "hashMismatch",
+      "entry-3": "excludedAfterBreak",
+      "entry-4": "excludedAfterBreak"
+    }
+  },
+  "removed-entry": {
+    "passed": false,
+    "firstBreakEntryId": "entry-3",
+    "firstBreakReason": "chainLinkBroken",
+    "entries": {
+      "entry-1": "verified",
+      "entry-3": "chainLinkBroken",
+      "entry-4": "excludedAfterBreak"
+    }
+  },
+  "swapped-signature": {
+    "passed": false,
+    "firstBreakEntryId": "entry-2",
+    "firstBreakReason": "signatureInvalid",
+    "entries": {
+      "entry-1": "verified",
+      "entry-2": "signatureInvalid",
+      "entry-3": "excludedAfterBreak",
+      "entry-4": "excludedAfterBreak"
+    }
+  },
+  "wrong-key": {
+    "passed": false,
+    "firstBreakEntryId": "entry-1",
+    "firstBreakReason": "signatureInvalid",
+    "entries": {
+      "entry-1": "signatureInvalid",
+      "entry-2": "excludedAfterBreak",
+      "entry-3": "excludedAfterBreak",
+      "entry-4": "excludedAfterBreak"
+    }
+  },
+  "valid-two-identities": {
+    "passed": true,
+    "firstBreakEntryId": null,
+    "firstBreakReason": null,
+    "entries": {
+      "entry-1": "verified",
+      "entry-2": "verified",
+      "entry-3": "verified",
+      "entry-4": "verified"
+    }
+  },
+  "accountant": {
+    "accountant-valid": {
+      "passed": true,
+      "manifestSignatureValid": true,
+      "bills": {
+        "bills/Groceries/2026-01-08_groceries_84.50_CHF.txt": "matches",
+        "bills/Rent/2026-01-21_rent-share_1200.00_CHF.txt": "matches"
+      }
+    },
+    "accountant-bill-changed": {
+      "passed": false,
+      "manifestSignatureValid": true,
+      "bills": {
+        "bills/Groceries/2026-01-08_groceries_84.50_CHF.txt": "changed",
+        "bills/Rent/2026-01-21_rent-share_1200.00_CHF.txt": "matches"
+      }
+    },
+    "accountant-manifest-changed": {
+      "passed": false,
+      "manifestSignatureValid": false,
+      "bills": {
+        "bills/Groceries/2026-01-08_groceries_84.50_CHF.txt": "matches",
+        "bills/Rent/2026-01-21_rent-share_1200.00_CHF.txt": "matches"
+      }
+    }
+  }
+}
